@@ -373,23 +373,21 @@ class PaintCanvas {
     const originalWidth = this.canvas.getWidth();
     const originalHeight = this.canvas.getHeight();
 
-    // Reset to defaults.
-    this.canvas.setZoom(1);
-    this.canvas.setDimensions({ width, height });
-    this.canvas.renderAll();
-
     let drawingLayer = null;
-
     try {
-      drawingLayer = this.canvas.toCanvasElement(1);
-    } catch (e) {
-      // Ignore; merge canvas may still contain the background layer.
+      this.canvas.setZoom(1);
+      this.canvas.setDimensions({ width, height });
+      this.canvas.renderAll();
+      try {
+        drawingLayer = this.canvas.toCanvasElement(1);
+      } catch {
+        // Ignore; merge canvas may still contain the background layer.
+      }
+    } finally {
+      this.canvas.setZoom(originalZoom);
+      this.canvas.setDimensions({ width: originalWidth, height: originalHeight });
+      this.canvas.renderAll();
     }
-
-    // Restore responsive state.
-    this.canvas.setZoom(originalZoom);
-    this.canvas.setDimensions({ width: originalWidth, height: originalHeight });
-    this.canvas.renderAll();
 
     return compositeExportPng(
       width,

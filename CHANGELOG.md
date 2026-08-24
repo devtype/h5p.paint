@@ -3,6 +3,16 @@
 All notable changes to H5P.Paint are documented here. Version numbers follow
 [`library.json`](library.json) (`majorVersion.minorVersion.patchVersion`).
 
+## [0.7.8] - 2026-08-24
+
+### Fixed
+
+- **Export PNG alignment:** Reset Fabric zoom and canvas size to the authored
+  dimensions before `toCanvasElement`, then restore the responsive `_fit()`
+  state. Fixes drawings that were offset or scaled against the background when
+  the live canvas was smaller than `canvas.width` ([#1](https://github.com/devtype/h5p.paint/issues/1),
+  [#2](https://github.com/devtype/h5p.paint/pull/2)).
+
 ## [0.7.7] - 2026-07-30
 
 ### Fixed
