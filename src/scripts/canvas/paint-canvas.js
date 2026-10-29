@@ -2,6 +2,7 @@ import { Canvas } from 'fabric';
 import Tools from './tools.js';
 import { compositeExportPng } from './export-composite.js';
 import { DRAWING_TOOLS, resolveInitialDrawingTool } from './tool-config.js';
+import { shouldBeginShape } from './pointer-create.js';
 
 const RATIO_MAP = {
   '4:3': 4 / 3,
@@ -144,7 +145,7 @@ class PaintCanvas {
     if (!this.interactive) {
       return;
     }
-    if (!['line', 'rect', 'ellipse'].includes(this.currentTool)) {
+    if (!shouldBeginShape(this.currentTool, opt.target)) {
       return;
     }
     const pointer = this.canvas.getScenePoint(opt.e);

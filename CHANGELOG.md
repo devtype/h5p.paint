@@ -3,6 +3,14 @@
 All notable changes to H5P.Paint are documented here. Version numbers follow
 [`library.json`](library.json) (`majorVersion.minorVersion.patchVersion`).
 
+## [0.7.9] - 2026-10-29
+
+### Fixed
+
+- **Shape and text tools:** Clicking an existing object moves or edits it
+  instead of always starting a new shape or text. Empty-canvas clicks still
+  create.
+
 ## [0.7.8] - 2026-08-24
 
 ### Fixed

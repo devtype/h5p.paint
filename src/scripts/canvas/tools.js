@@ -1,4 +1,5 @@
 import { PencilBrush, Line, Rect, Ellipse, IText } from 'fabric';
+import { shouldInsertText } from './pointer-create.js';
 
 const SHAPE_ORIGIN = { originX: 'left', originY: 'top' };
 
@@ -79,6 +80,9 @@ class Tools {
   _enableTextInsertion() {
     this._disableTextInsertion();
     this._textHandler = (opt) => {
+      if (!shouldInsertText(opt.target)) {
+        return;
+      }
       const pointer = this.canvas.getScenePoint(opt.e);
       const text = new IText('Text', {
         left: pointer.x,
